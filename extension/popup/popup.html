@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Hunter Bridge</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="glass-shell">
+      <header class="header">
+        <div class="badge">MV3 BRIDGE</div>
+        <h1>Job Hunter Agent</h1>
+        <p class="subtitle">Divina Luyeye • 09:00 &amp; 18:00</p>
+      </header>
+
+      <section class="card">
+        <label for="backendUrl">URL API (Local :3000 ou Vercel Prod)</label>
+        <input
+          id="backendUrl"
+          type="url"
+          placeholder="http://localhost:3000"
+        />
+
+        <label for="extensionToken">X-Extension-Token</label>
+        <input
+          id="extensionToken"
+          type="password"
+          placeholder="divina-local-bridge-token"
+        />
+
+        <button id="saveConfig" class="btn secondary">Enregistrer la config</button>
+      </section>
+
+      <section class="actions">
+        <button id="scanActive" class="btn primary">
+          Capturer l'onglet actif
+        </button>
+        <button id="scanAll" class="btn accent">
+          Collecte complète (4 sources)
+        </button>
+      </section>
+
+      <section id="statusBox" class="status-box">
+        Prêt. Cible : http://localhost:3000/api/ingest/extension
+      </section>
+
+      <section class="telemetry" id="telemetryList"></section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

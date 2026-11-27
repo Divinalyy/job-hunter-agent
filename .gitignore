@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.turbo/
+
+# Environment & Secrets
+.env
+.env.local
+.env*.local
+*.pem
+credentials.json
+token.json
+
+# Local runtime data & uploaded CVs
+data/
+*.db
+*.sqlite3
+!backend/tests/**
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+.vercel/
+
+.env
+.env.*
+backend/.venv/
+frontend/node_modules/
+frontend/.next/

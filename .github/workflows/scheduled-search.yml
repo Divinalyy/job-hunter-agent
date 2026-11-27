@@ -1,0 +1,24 @@
+name: Scheduled Job Search (09:00 & 18:00 Europe/Paris)
+
+on:
+  schedule:
+    # 08:00 & 17:00 UTC = 09:00 & 18:00 CET (winter). Adjust to 07:00 & 16:00 for CEST if desired.
+    - cron: "0 8,17 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger-france-travail-search:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Backend Scheduled Search
+        env:
+          BACKEND_URL: ${{ secrets.DEPLOYED_BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$BACKEND_URL" ]; then
+            echo "DEPLOYED_BACKEND_URL secret not set; skipping remote trigger."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${BACKEND_URL}/api/cron/run-search"
