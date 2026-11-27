@@ -7,7 +7,6 @@
   "outputDirectory": "frontend/.next",
   "functions": {
     "api/index.py": {
-      "runtime": "@vercel/python",
       "maxDuration": 60
     }
   },
