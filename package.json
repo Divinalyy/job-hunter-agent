@@ -2,6 +2,6 @@
   "name": "job-hunter-agent-root",
   "private": true,
   "dependencies": {
-    "next": "15.1.0"
+    "next": "15.2.6"
   }
 }
